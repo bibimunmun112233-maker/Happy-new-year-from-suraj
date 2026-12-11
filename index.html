@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Happy New Year 2027 — Kuheli ❤️</title>
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #09060d;
+    color: #fff;
+    font-family: 'Segoe UI', 'Noto Sans Bengali', Tahoma, sans-serif;
+  }
+
+  .phone-stage {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    max-width: 460px;
+    margin: 0 auto;
+    overflow: hidden;
+    background: #120918;
+    box-shadow: 0 0 50px rgba(0, 0, 0, 0.85);
+  }
+
+  .scene {
+    display: none;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    text-align: center;
+    overflow-y: auto;
+  }
+
+  .scene.active {
+    display: flex;
+    animation: fadeScene 0.45s ease;
+  }
+
+  @keyframes fadeScene {
+    from { opacity: 0; transform: scale(0.98); }
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  /* 1. PIN Lock Screen */
+  #scenePin {
+    background: radial-gradient(circle at top, #28112b, #0c0711 78%);
+  }
+
+  .pin-card {
+    width: 100%;
+    max-width: 340px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 215, 130, 0.28);
+    border-radius: 22px;
+    padding: 26px 20px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.6);
+  }
+
+  .pin-badge {
+    display: inline-block;
+    background: rgba(225, 29, 72, 0.22);
+    border: 1px solid rgba(255, 130, 150, 0.4);
+    color: #ff9eb5;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 0.78em;
+    margin-bottom: 10px;
+  }
+
+  .pin-title {
+    font-size: 1.35em;
+    font-weight: 700;
+    color: #ffd166;
+    margin-bottom: 6px;
+  }
+
+  .pin-sub {
+    font-size: 0.88em;
+    color: #e2d5e8;
+    margin-bottom: 14px;
+    line-height: 1.45;
+  }
+
+  .pin-input {
+    width: 100%;
+    padding: 12px 16px;
+    border-radius: 14px;
+    border: 1.5px solid rgba(255, 209, 102, 0.45);
+    background: rgba(0, 0, 0, 0.45);
+    color: #fff;
+    font-size: 1.05em;
+    text-align: center;
+    outline: none;
+    margin-bottom: 8px;
+  }
+
+  .emoji-chip {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 209, 102, 0.4);
+    color: #fff3d6;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 0.82em;
+    cursor: pointer;
+    margin-bottom: 12px;
+  }
+
+  .btn-red {
+    width: 100%;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #e11d48, #be123c);
+    color: #fff;
+    font-size: 1em;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 8px 22px rgba(225, 29, 72, 0.45);
+    transition: transform 0.15s ease;
+  }
+
+  .btn-red:active {
+    transform: scale(0.96);
+  }
+
+  .pin-error {
+    color: #ff6b8b;
+    font-size: 0.85em;
+    margin-top: 10px;
+    min-height: 20px;
+    font-weight: 600;
+  }
+
+  /* 2. Countdown Clock Scene */
+  #sceneCountdown {
+    background: radial-gradient(circle at top, #4a1525, #1b0912 75%);
+    justify-content: space-between;
+    padding: 28px 18px 24px;
+  }
+
+  .cd-top-text {
+    font-size: 1.4em;
+    font-weight: 800;
+    color: #fff3d6;
+    margin-top: 6px;
+  }
+
+  .cd-sub-text {
+    font-size: 0.95em;
+    color: #ffd6a5;
+    margin-top: 4px;
+  }
+
+  .clock-wrap {
+    position: relative;
+    width: 210px;
+    height: 210px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #fffdf9, #f7e4d4);
+    border: 7px solid #d4af37;
+    box-shadow: 0 0 35px rgba(255, 209, 102, 0.45), inset 0 0 18px rgba(180, 120, 40, 0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 10px auto;
+  }
+
+  .hand {
+    position: absolute;
+    bottom: 50%;
+    left: 50%;
+    transform-origin: 50% 100%;
+    border-radius: 999px;
+  }
+
+  .hour-hand {
+    width: 6px;
+    height: 52px;
+    margin-left: -3px;
+    background: #3b0d1b;
+  }
+
+  .min-hand {
+    width: 4px;
+    height: 74px;
+    margin-left: -2px;
+    background: #9e1936;
+  }
+
+  .sec-hand {
+    width: 2.5px;
+    height: 86px;
+    margin-left: -1.25px;
+    background: #e11d48;
+  }
+
+  .clock-center {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #d4af37;
+    border: 2px solid #3b0d1b;
+    z-index: 4;
+  }
+
+  .cd-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    width: 100%;
+    max-width: 360px;
+    margin: 10px 0;
+  }
+
+  .cd-box {
+    background: #fff8eb;
+    color: #7a1228;
+    border-radius: 12px;
+    padding: 8px 4px;
+    border: 2px solid #e0a96d;
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35);
+  }
+
+  .cd-num {
+    font-size: 1.25em;
+    font-weight: 800;
+    display: block;
+  }
+
+  .cd-label {
+    font-size: 0.75em;
+    font-weight: 700;
+  }
+
+  /* Night Lantern & Fireworks Scenes */
+  .night-scene {
+    background: linear-gradient(180deg, #0b0d1e 0%, #1c1229 55%, #2a141d 100%);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .sky-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  .scene-content {
+    position: relative;
+    z-index: 3;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 14px;
+  }
+
+  .arch-frame {
+    width: 190px;
+    height: 235px;
+    border-radius: 98px 98px 18px 18px;
+    border: 3px solid #ffd166;
+    box-shadow: 0 0 28px rgba(255, 209, 102, 0.45);
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 20px;
+  }
+
+  .arch-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .ny-heading {
+    font-size: 1.65em;
+    font-weight: 900;
+    color: #ffd166;
+    text-shadow: 0 3px 16px rgba(255, 150, 50, 0.65);
+    letter-spacing: 1px;
+  }
+
+  .ny-year {
+    font-size: 2.3em;
+    font-weight: 900;
+    background: linear-gradient(180deg, #fff3b0, #ff9f1c, #ff4d6d);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    line-height: 1.1;
+  }
+
+  .ny-name {
+    font-size: 1.3em;
+    font-weight: 700;
+    color: #ffe5ec;
+    margin-top: 2px;
+  }
+
+  .pill-btn {
+    padding: 12px 26px;
+    border: none;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #e11d48, #ff5d8f);
+    color: #fff;
+    font-size: 1em;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 8px 24px rgba(225, 29, 72, 0.5);
+  }
+
+  /* 4. Ribbon Envelope & Love Letter */
+  #sceneLetter {
+    background: linear-gradient(180deg, #f8e8dc, #ebd1c1);
+    color: #3b1422;
+  }
+
+  .env-wrapper {
+    position: relative;
+    width: 310px;
+    min-height: 410px;
+    background: #fffaf4;
+    border-radius: 16px;
+    box-shadow: 0 18px 40px rgba(70, 25, 35, 0.25);
+    border: 1px solid #edd2c2;
+    padding: 22px 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .ribbon-overlay {
+    position: absolute;
+    inset: 0;
+    background: #fff9f2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 5;
+    transition: opacity 0.6s ease, transform 0.6s ease;
+    cursor: pointer;
+  }
+
+  .ribbon-overlay.opened {
+    opacity: 0;
+    transform: scale(1.06);
+    pointer-events: none;
+  }
+
+  .ribbon-v {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 34px;
+    background: linear-gradient(90deg, #b91c1c, #ef4444, #b91c1c);
+  }
+
+  .ribbon-h {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 34px;
+    background: linear-gradient(180deg, #b91c1c, #ef4444, #b91c1c);
+  }
+
+  .wax-seal {
+    position: relative;
+    z-index: 2;
+    width: 68px;
+    height: 68px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, #ff4d6d, #9f1239);
+    color: #ffe5ec;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.7em;
+    box-shadow: 0 8px 20px rgba(159, 18, 57, 0.45);
+    border: 3px solid #fecdd3;
+  }
+
+  .letter-text {
+    font-size: 0.96em;
+    line-height: 1.7;
+    color: #3a1222;
+    text-align: left;
+    white-space: pre-line;
+  }
+
+  /* 6. Promises Scene */
+  #scenePromises {
+    background: linear-gradient(180deg, #1b0c24, #341128);
+  }
+
+  .promise-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    width: 100%;
+    max-width: 360px;
+    margin: 16px 0;
+  }
+
+  .p-card {
+    border-radius: 14px;
+    padding: 14px 10px;
+    font-size: 0.88em;
+    font-weight: 700;
+    line-height: 1.45;
+    color: #2b0d18;
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35);
+    transform: rotate(-1.5deg);
+  }
+
+  .p-card:nth-child(even) {
+    transform: rotate(1.5deg);
+  }
+
+  .p-1 { background: #fff3b0; }
+  .p-2 { background: #ffd6e0; }
+  .p-3 { background: #cdeac0; }
+  .p-4 { background: #bde0fe; }
+
+  /* 7. Moments Grid */
+  .moments-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    width: 100%;
+    max-width: 350px;
+    margin: 10px 0;
+  }
+
+  .m-card {
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 209, 102, 0.4);
+    border-radius: 12px;
+    padding: 6px;
+    backdrop-filter: blur(6px);
+  }
+
+  .m-thumb {
+    width: 100%;
+    height: 92px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #ff758f, #ffbd59);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    font-size: 1.8em;
+  }
+
+  .m-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .m-cap {
+    font-size: 0.82em;
+    font-weight: 700;
+    color: #ffd166;
+    margin-top: 5px;
+  }
+
+  /* Final Reply Box */
+  .reply-box {
+    display: none;
+    width: 100%;
+    max-width: 330px;
+    margin-top: 10px;
+  }
+
+  .reply-box textarea {
+    width: 100%;
+    height: 68px;
+    border-radius: 12px;
+    padding: 10px;
+    border: 1px solid #ffd166;
+    background: rgba(0, 0, 0, 0.55);
+    color: #fff;
+    font-size: 0.9em;
+    outline: none;
+  }
+</style>
+</head>
+<body>
+<div class="phone-stage">
+
+  <!-- 1. Password Lock -->
+  <div id="scenePin" class="scene active">
+    <div class="pin-card">
+      <div class="pin-badge">✨ New Year Card 2027</div>
+      <div class="pin-title">কার্ডটি খুলতে Password দিন</div>
+      <div class="pin-sub">বিশেষ সারপ্রাইজ কার্ডটি দেখতে সঠিক Password লিখুন</div>
+      <input id="pinInput" class="pin-input" type="text" placeholder="Happy new year🥰">
+      <span class="emoji-chip" onclick="addPassEmoji()">Tap to add 🥰</span>
+      <button class="btn-red" onclick="verifyPin()">খুলুন 🔓</button>
+      <div id="pinError" class="pin-error"></div>
+    </div>
+  </div>
+
+  <!-- 2. Countdown Clock -->
+  <div id="sceneCountdown" class="scene">
+    <div>
+      <div class="cd-top-text">আর একটু পরেই...</div>
+      <div class="cd-sub-text">নতুন বছর আসছে বাকি</div>
+    </div>
+
+    <div class="clock-wrap">
+      <div id="hourHand" class="hand hour-hand"></div>
+      <div id="minHand" class="hand min-hand"></div>
+      <div id="secHand" class="hand sec-hand"></div>
+      <div class="clock-center"></div>
+    </div>
+
+    <div class="cd-grid">
+      <div class="cd-box"><span id="cdDays" class="cd-num">20</span><span class="cd-label">দিন</span></div>
+      <div class="cd-box"><span id="cdHours" class="cd-num">05</span><span class="cd-label">ঘণ্টা</span></div>
+      <div class="cd-box"><span id="cdMins" class="cd-num">41</span><span class="cd-label">মিনিট</span></div>
+      <div class="cd-box"><span id="cdSecs" class="cd-num">35</span><span class="cd-label">সেকেন্ড</span></div>
+    </div>
+
+    <button class="pill-btn" onclick="goScene('sceneHero')">এগিয়ে যান ✨</button>
+  </div>
+
+  <!-- 3. Night Sky, Lanterns, Fireworks & Couple Frame -->
+  <div id="sceneHero" class="scene night-scene">
+    <canvas id="canvasHero" class="sky-canvas"></canvas>
+    <div class="scene-content">
+      <div class="arch-frame" id="heroFrame"></div>
+      <div>
+        <div class="ny-heading">HAPPY NEW YEAR</div>
+        <div class="ny-year">2027</div>
+        <div class="ny-name">Kuheli</div>
+      </div>
+      <button class="pill-btn" onclick="goScene('sceneLetter')">খামটি খুলুন 💌</button>
+    </div>
+  </div>
+
+  <!-- 4. Ribbon Envelope & Love Letter -->
+  <div id="sceneLetter" class="scene">
+    <div class="env-wrapper">
+      <div id="ribbonOverlay" class="ribbon-overlay" onclick="openEnvelope()">
+        <div class="ribbon-v"></div>
+        <div class="ribbon-h"></div>
+        <div class="wax-seal">❤️</div>
+        <p style="position:relative; z-index:2; margin-top:78px; font-weight:700; color:#881337; background:rgba(255,255,255,0.88); padding:6px 14px; border-radius:999px;">
+          খামের লাল ফিতায় ছুঁয়ে দেখুন
+        </p>
+      </div>
+
+      <div class="letter-text">আরেকটি বছর শেষ হয়ে গেল, আর এই পুরো বছরটি জুড়ে তোমাকে পাশে পাওয়াটাই ছিল আমার সবচেয়ে বড় পাওয়া। কত হাসি, কত গল্প, কত ছোট ছোট সুন্দর মুহূর্ত, সবকিছুর মাঝে তুমি ছিলে।
+
+নতুন বছরে তোমার সব স্বপ্ন পূরণ হোক, তোমার মুখের হাসিটা কখনো না থামুক। আর আমি যেন প্রতিটা দিন তোমার পাশে থাকতে পারি। শুভ নববর্ষ, আমার প্রিয় মানুষ!
+
+— Suraj ❤️</div>
+
+      <button class="pill-btn" style="margin-top:16px;" onclick="goScene('sceneProposal')">আরেকটু 🎈</button>
+    </div>
+  </div>
+
+  <!-- 5. Heart Balloon & Ring Proposal Scene -->
+  <div id="sceneProposal" class="scene night-scene">
+    <canvas id="canvasProposal" class="sky-canvas"></canvas>
+    <div class="scene-content" style="justify-content:center; gap:18px;">
+      <div style="background:rgba(0,0,0,0.45); border:1px solid rgba(255,209,102,0.5); border-radius:18px; padding:14px 18px;">
+        <div class="ny-heading" style="font-size:1.35em;">HAPPY NEW YEAR</div>
+        <div class="ny-name" style="font-size:1.2em; color:#ffd166;">Kuheli</div>
+        <div style="font-size:0.92em; color:#ffe5ec; margin-top:4px;">I want to love you like this forever 💍</div>
+      </div>
+
+      <div id="proposalStage" style="font-size:1.05em; color:#fff3d6; background:rgba(225,29,72,0.22); padding:14px 16px; border-radius:16px; border:1px solid rgba(255,158,181,0.35);">
+        হৃদয়ের বেলুন উড়িয়ে আর আংটি হাতে নিয়ে তোমাকে সারাজীবন ভালোবাসার অঙ্গীকার করছি ❤️
+      </div>
+
+      <button id="balloonBtn" class="pill-btn" onclick="sendHeartBalloon()">বেলুনটি পাঠাও 🎈</button>
+      <button class="pill-btn" style="background:linear-gradient(135deg,#f59e0b,#ea580c);" onclick="goScene('scenePromises')">আমার প্রতিজ্ঞা ➔</button>
+    </div>
+  </div>
+
+  <!-- 6. 2027 Promises -->
+  <div id="scenePromises" class="scene">
+    <h2 style="color:#ffd166; font-size:1.45em; margin-bottom:6px;">২০২৭ এ আমার প্রতিজ্ঞা</h2>
+    <p style="font-size:0.88em; color:#f3d5de;">তোমার জন্য কিছু ছোট্ট ও সত্যিকারের প্রতিজ্ঞা</p>
+
+    <div class="promise-grid">
+      <div class="p-card p-1">তোমার হাসির কারণ হব, প্রতিদিন।</div>
+      <div class="p-card p-2">যত ব্যস্তই থাকি, তোমার জন্য সময় বের করব।</div>
+      <div class="p-card p-3">তোমার প্রতিটি স্বপ্নে পাশে থাকব।</div>
+      <div class="p-card p-4">নতুন বছরে তোমাকে আরও একটু বেশি ভালোবাসব।</div>
+    </div>
+
+    <button class="pill-btn" onclick="goScene('sceneGift')">পরের 🎁</button>
+  </div>
+
+  <!-- 7. Gift Box -> Balloons -> 4 Moments -->
+  <div id="sceneGift" class="scene night-scene">
+    <canvas id="canvasGift" class="sky-canvas"></canvas>
+    <div class="scene-content" style="justify-content:center;">
+      <div id="giftBoxArea" style="cursor:pointer; margin:16px 0;" onclick="openGiftBox()">
+        <div style="font-size:4.5em; filter:drop-shadow(0 0 18px rgba(255,77,109,0.7));">🎁</div>
+        <div style="margin-top:8px; font-weight:700; color:#ffd166;">গিফট বক্সটি স্পর্শ করুন ✨</div>
+      </div>
+
+      <div id="momentsArea" style="display:none; width:100%;">
+        <h3 style="color:#ffd166; font-size:1.25em;">আমাদের সুন্দর মুহূর্তগুলো</h3>
+        <div class="moments-grid">
+          <div class="m-card"><div class="m-thumb" id="mThumb1">💑</div><div class="m-cap">প্রথম দেখা</div></div>
+          <div class="m-card"><div class="m-thumb" id="mThumb2">🚶‍♂️🚶‍♀️</div><div class="m-cap">একসাথে হাঁটা</div></div>
+          <div class="m-card"><div class="m-thumb" id="mThumb3">💖</div><div class="m-cap">প্রিয় মুহূর্ত</div></div>
+          <div class="m-card"><div class="m-thumb" id="mThumb4">💍</div><div class="m-cap">সাজানো ভবিষ্যৎ</div></div>
+        </div>
+        <p style="font-size:0.84em; color:#ffe5ec; margin-bottom:10px;">প্রতিটি ছবি একটি গল্প—নতুন বছরে আরও অনেক সুন্দর মুহূর্ত জমুক ✨</p>
+        <button class="pill-btn" onclick="goScene('sceneFinal')">শেষ উইশ ✨</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 8. Final Greeting Card -->
+  <div id="sceneFinal" class="scene night-scene">
+    <canvas id="canvasFinal" class="sky-canvas"></canvas>
+    <div class="scene-content" style="justify-content:center; gap:14px;">
+      <div class="ny-heading">Happy New Year</div>
+      <div class="ny-year">2027</div>
+      <p style="font-size:1em; color:#fff3d6; max-width:320px; line-height:1.55;">
+        <strong>Suraj</strong>-এর পক্ষ থেকে তোমার সবচেয়ে সুন্দর নতুন বছরের শুভেচ্ছা, <strong>Kuheli</strong>!
+      </p>
+
+      <button class="pill-btn" onclick="toggleReplyBox()">উত্তর লিখে পাঠান 💌</button>
+      <div id="replyBox" class="reply-box">
+        <textarea id="replyText" placeholder="তোমার মনের কথা এখানে লিখুন..."></textarea>
+        <button class="btn-red" style="margin-top:8px;" onclick="saveReply()">সেভ করুন ✅</button>
+        <div id="replySaved" style="font-size:0.82em; color:#86efac; margin-top:6px;"></div>
+      </div>
+
+      <button class="pill-btn" style="background:rgba(255,255,255,0.16); border:1px solid rgba(255,255,255,0.35);" onclick="replayFromStart()">
+        ↻ আবার দেখুন
+      </button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  const CORRECT_PASS = "Happy new year🥰";
+  const MAIN_PHOTO = "";
+  const MOMENT_PHOTOS = ["", "", "", ""];
+
+  const heroFrame = document.getElementById("heroFrame");
+  if (MAIN_PHOTO) {
+    heroFrame.innerHTML = `<img src="${MAIN_PHOTO}" alt="Couple">`;
+  } else {
+    heroFrame.innerHTML = `<div style="font-size:3.2em;">💑✨</div>`;
+  }
+
+  MOMENT_PHOTOS.forEach((uri, i) => {
+    const el = document.getElementById(`mThumb${i + 1}`);
+    if (uri && el) {
+      el.innerHTML = `<img src="${uri}" alt="Moment ${i + 1}">`;
+    }
+  });
+
+  function addPassEmoji() {
+    const inp = document.getElementById("pinInput");
+    inp.value += "🥰";
+    inp.focus();
+  }
+
+  function goScene(id) {
+    document.querySelectorAll(".scene").forEach(s => s.classList.remove("active"));
+    const target = document.getElementById(id);
+    if (target) target.classList.add("active");
+    if (id === "sceneHero") startSkyEffect("canvasHero", true);
+    if (id === "sceneProposal") startSkyEffect("canvasProposal", false);
+    if (id === "sceneGift") startSkyEffect("canvasGift", false);
+    if (id === "sceneFinal") startSkyEffect("canvasFinal", true);
+  }
+
+  function normalizeText(str) {
+    return str.trim().replace(/\s+/g, " ").toLowerCase();
+  }
+
+  function verifyPin() {
+    const val = document.getElementById("pinInput").value;
+    const err = document.getElementById("pinError");
+    if (normalizeText(val) === normalizeText(CORRECT_PASS)) {
+      err.textContent = "";
+      goScene("sceneCountdown");
+    } else {
+      err.textContent = "ভুল Password! 'Happy new year🥰' লিখে চেষ্টা করুন।";
+    }
+  }
+
+  // Live Clock & Countdown
+  let remSecs = 20 * 86400 + 5 * 3600 + 41 * 60 + 35;
+  setInterval(() => {
+    const now = new Date();
+    const sDeg = now.getSeconds() * 6;
+    const mDeg = now.getMinutes() * 6 + now.getSeconds() * 0.1;
+    const hDeg = ((now.getHours() % 12) + now.getMinutes() / 60) * 30;
+    document.getElementById("secHand").style.transform = `rotate(${sDeg}deg)`;
+    document.getElementById("minHand").style.transform = `rotate(${mDeg}deg)`;
+    document.getElementById("hourHand").style.transform = `rotate(${hDeg}deg)`;
+
+    if (remSecs > 0) remSecs--;
+    const d = Math.floor(remSecs / 86400);
+    const h = Math.floor((remSecs % 86400) / 3600);
+    const m = Math.floor((remSecs % 3600) / 60);
+    const s = remSecs % 60;
+    document.getElementById("cdDays").textContent = String(d).padStart(2, "0");
+    document.getElementById("cdHours").textContent = String(h).padStart(2, "0");
+    document.getElementById("cdMins").textContent = String(m).padStart(2, "0");
+    document.getElementById("cdSecs").textContent = String(s).padStart(2, "0");
+  }, 1000);
+
+  function openEnvelope() {
+    document.getElementById("ribbonOverlay").classList.add("opened");
+  }
+
+  let balloonSent = false;
+  function sendHeartBalloon() {
+    const stage = document.getElementById("proposalStage");
+    if (!balloonSent) {
+      balloonSent = true;
+      stage.innerHTML = "🎈❤️ বেলুনটি আকাশে উড়ে যাচ্ছে... আর আংটি পরিয়ে বলছি: <strong>Will you be mine forever, Kuheli?</strong> 💍";
+    } else {
+      stage.innerHTML = "💖 ভালোবাসার আলোয় ভরে গেল রাত—সবসময় তোমার পাশেই আছি!";
+    }
+  }
+
+  function openGiftBox() {
+    document.getElementById("giftBoxArea").style.display = "none";
+    document.getElementById("momentsArea").style.display = "block";
+  }
+
+  function toggleReplyBox() {
+    const box = document.getElementById("replyBox");
+    box.style.display = box.style.display === "block" ? "none" : "block";
+  }
+
+  function saveReply() {
+    const txt = document.getElementById("replyText").value.trim();
+    const out = document.getElementById("replySaved");
+    if (!txt) {
+      out.textContent = "কিছু একটা লিখে সেভ করুন।";
+      return;
+    }
+    localStorage.setItem("kuheli_2027_reply", txt);
+    out.textContent = "তোমার উত্তর সংরক্ষিত হয়েছে ❤️";
+  }
+
+  function replayFromStart() {
+    document.getElementById("pinInput").value = "";
+    document.getElementById("ribbonOverlay").classList.remove("opened");
+    document.getElementById("giftBoxArea").style.display = "block";
+    document.getElementById("momentsArea").style.display = "none";
+    goScene("scenePin");
+  }
+
+  // Lanterns & Fireworks Canvas
+  let skyRaf = null;
+  function startSkyEffect(canvasId, withFireworks) {
+    if (skyRaf) cancelAnimationFrame(skyRaf);
+    const canvas = document.getElementById(canvasId);
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    const rect = canvas.parentElement.getBoundingClientRect();
+    canvas.width = rect.width || 360;
+    canvas.height = rect.height || 640;
+
+    const lanterns = Array.from({ length: 16 }, () => ({
+      x: Math.random() * canvas.width,
+      y: canvas.height + Math.random() * canvas.height,
+      r: 7 + Math.random() * 7,
+      speed: 0.6 + Math.random() * 0.9,
+      drift: (Math.random() - 0.5) * 0.5
+    }));
+
+    const sparks = [];
+    function spawnBurst() {
+      const cx = 50 + Math.random() * (canvas.width - 100);
+      const cy = 60 + Math.random() * (canvas.height * 0.42);
+      const colors = ["#ffd166", "#ff5d8f", "#ff9f1c", "#a8dadc", "#ffccd5"];
+      const col = colors[Math.floor(Math.random() * colors.length)];
+      for (let i = 0; i < 24; i++) {
+        const ang = (Math.PI * 2 * i) / 24;
+        const spd = 1.2 + Math.random() * 2.6;
+        sparks.push({
+          x: cx, y: cy,
+          vx: Math.cos(ang) * spd,
+          vy: Math.sin(ang) * spd,
+          alpha: 1,
+          color: col
+        });
+      }
+    }
+
+    let tick = 0;
+    function frame() {
+      tick++;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      lanterns.forEach(l => {
+        l.y -= l.speed;
+        l.x += l.drift;
+        if (l.y < -30) {
+          l.y = canvas.height + 25;
+          l.x = Math.random() * canvas.width;
+        }
+        const grad = ctx.createRadialGradient(l.x, l.y, 1, l.x, l.y, l.r * 2.2);
+        grad.addColorStop(0, "rgba(255, 220, 130, 0.95)");
+        grad.addColorStop(0.5, "rgba(255, 120, 50, 0.55)");
+        grad.addColorStop(1, "rgba(255, 80, 30, 0)");
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(l.x, l.y, l.r * 2.2, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      if (withFireworks && tick % 55 === 0) {
+        spawnBurst();
+      }
+
+      for (let i = sparks.length - 1; i >= 0; i--) {
+        const p = sparks[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.03;
+        p.alpha -= 0.018;
+        if (p.alpha <= 0) {
+          sparks.splice(i, 1);
+          continue;
+        }
+        ctx.globalAlpha = Math.max(0, p.alpha);
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 2.5, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+      skyRaf = requestAnimationFrame(frame);
+    }
+    frame();
+  }
+</script>
+</body>
+</html>
